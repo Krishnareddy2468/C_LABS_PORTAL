@@ -1,27 +1,11 @@
 import { createClient } from "@supabase/supabase-js"
 
-// Get environment variables
-const supabaseUrl: string = 'https://otuexlibuvzcgzdksqca.supabase.co'
-const supabaseAnonKey = process.env.SUPABASE_KEY
-
-// Validate environment variables
-const isValidUrl =
-  supabaseUrl &&
-  supabaseUrl !== "your_supabase_project_url" &&
-  supabaseUrl.startsWith("https://") &&
-  supabaseUrl.includes(".supabase.co")
-
-const isValidKey = supabaseAnonKey && supabaseAnonKey !== "your_supabase_anon_key" && supabaseAnonKey.length > 100
+// Supabase configuration
+const supabaseUrl = "https://rjhdlifbgtbfzlbzqcuo.supabase.co"
+const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqaGRsaWZiZ3RiZnpsYnpxY3VvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQxMzk5NTAsImV4cCI6MjA2OTcxNTk1MH0.CBznYPwcGs4hOnhU-ya1NfZR2KP7OGQxZgMFfY6bgzk"
 
 // Create Supabase client
-export const supabase = isValidUrl && isValidKey ? createClient(supabaseUrl, supabaseAnonKey) : null
-
-// Log connection status
-if (typeof window !== "undefined") {
-  console.log("Supabase connection status:", supabase ? "Connected" : "Using mock data")
-  console.log("URL configured:", isValidUrl)
-  console.log("Key configured:", isValidKey)
-}
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 // Database types
 export interface Student {
