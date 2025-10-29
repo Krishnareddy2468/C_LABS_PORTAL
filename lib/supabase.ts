@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js"
 
 // Get environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+const supabaseUrl: string = 'https://otuexlibuvzcgzdksqca.supabase.co'
+const supabaseAnonKey = process.env.SUPABASE_KEY
 
 // Validate environment variables
 const isValidUrl =
