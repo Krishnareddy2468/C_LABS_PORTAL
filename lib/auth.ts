@@ -53,7 +53,16 @@ const mockAdmin = {
   is_active: true,
   type: "admin",
 }
-
+const mockAdmin = {
+  id: 2,
+  username: "Naresh",
+  password: "Naresh@1234",
+  name: "System Administrator",
+  email: "admin@clabs.com",
+  created_at: new Date().toISOString(),
+  is_active: true,
+  type: "admin",
+}
 export async function authenticateStudent(username: string, password: string): Promise<AuthResponse> {
   try {
     if (supabase) {
